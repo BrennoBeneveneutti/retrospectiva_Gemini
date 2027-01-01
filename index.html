@@ -1,0 +1,1891 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>GEMINI WRAPPED 2026 • Edição Sem Filtro (41 Chats)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --neon-green: #1ed760;
+      --neon-pink: #ff2e93;
+      --neon-purple: #8b5cf6;
+      --neon-gold: #fbbf24;
+      --neon-cyan: #06b6d4;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background-color: #050508;
+      color: #ffffff;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .font-display { font-family: 'Space Grotesk', sans-serif; }
+    .font-mono-code { font-family: 'JetBrains Mono', monospace; }
+
+    /* Container Mobile-First em Flexbox Vertical Rigoroso (Zero Sobreposição) */
+    #app-shell {
+      position: relative;
+      width: 100%;
+      height: 100dvh;
+      max-width: 480px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background: #0d0b14;
+      box-shadow: 0 25px 80px rgba(139, 92, 246, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.12);
+    }
+
+    @media (min-width: 540px) {
+      #app-shell {
+        height: 94dvh;
+        max-height: 880px;
+        border-radius: 32px;
+        border: 2px solid rgba(255, 255, 255, 0.15);
+      }
+    }
+
+    /* Fundos Dinâmicos por Slide */
+    .slide-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      transition: background 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .bg-s-0 { background: radial-gradient(circle at 20% 15%, #7c3aed 0%, #1e1b4b 50%, #09090b 100%); }
+    .bg-s-1 { background: radial-gradient(circle at 80% 15%, #059669 0%, #064e3b 50%, #09090b 100%); }
+    .bg-s-2 { background: radial-gradient(circle at 50% 10%, #dc2626 0%, #450a0a 50%, #09090b 100%); }
+    .bg-s-3 { background: radial-gradient(circle at 20% 80%, #ea580c 0%, #431407 50%, #09090b 100%); }
+    .bg-s-4 { background: radial-gradient(circle at 80% 25%, #db2777 0%, #500724 50%, #09090b 100%); }
+    .bg-s-5 { background: radial-gradient(circle at 15% 25%, #2563eb 0%, #172554 50%, #09090b 100%); }
+    .bg-s-6 { background: radial-gradient(circle at 85% 75%, #0891b2 0%, #164e63 50%, #09090b 100%); }
+    .bg-s-7 { background: radial-gradient(circle at 25% 20%, #9333ea 0%, #3b0764 50%, #09090b 100%); }
+    .bg-s-8 { background: radial-gradient(circle at 50% 15%, #d97706 0%, #78350f 45%, #09090b 100%); }
+
+    /* Partículas decorativas no fundo (nunca interceptam cliques) */
+    .bg-blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(55px);
+      opacity: 0.35;
+      pointer-events: none;
+      z-index: 0;
+      animation: blobFloat 10s infinite alternate ease-in-out;
+    }
+    @keyframes blobFloat {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(24px, -30px) scale(1.18); }
+    }
+
+    #confetti-canvas {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    /* 1. HEADER FIXO NO FLUXO */
+    #app-header {
+      position: relative;
+      z-index: 10;
+      flex-shrink: 0;
+      background: linear-gradient(180deg, rgba(5, 5, 10, 0.85) 0%, rgba(5, 5, 10, 0.35) 100%);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .seg-bar {
+      height: 4px;
+      flex: 1;
+      background: rgba(255, 255, 255, 0.22);
+      border-radius: 999px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    .seg-bar:hover {
+      transform: scaleY(1.4);
+    }
+    .seg-fill {
+      height: 100%;
+      width: 0%;
+      background: #ffffff;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* 2. ÁREA DE CONTEÚDO ROLÁVEL (ZERO SOBREPOSIÇÃO) */
+    #slide-viewport {
+      position: relative;
+      z-index: 10;
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 12px 18px 24px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255,255,255,0.2) transparent;
+    }
+    #slide-viewport::-webkit-scrollbar {
+      width: 4px;
+    }
+    #slide-viewport::-webkit-scrollbar-thumb {
+      background: rgba(255,255,255,0.25);
+      border-radius: 999px;
+    }
+
+    .slide-panel {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+      width: 100%;
+    }
+    .slide-panel.active {
+      display: flex;
+    }
+
+    /* 3. FOOTER FIXO NO FLUXO */
+    #app-footer {
+      position: relative;
+      z-index: 10;
+      flex-shrink: 0;
+      padding: 10px 16px calc(12px + env(safe-area-inset-bottom));
+      background: rgba(10, 10, 15, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* Animações de Entrada Suave */
+    .anim-item {
+      opacity: 0;
+      transform: translateY(18px);
+      animation: slideUpFade 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .d-1 { animation-delay: 0.05s; }
+    .d-2 { animation-delay: 0.12s; }
+    .d-3 { animation-delay: 0.19s; }
+    .d-4 { animation-delay: 0.26s; }
+    .d-5 { animation-delay: 0.33s; }
+    .d-6 { animation-delay: 0.40s; }
+
+    @keyframes slideUpFade {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Cards & Chips Interativos */
+    .glass-card {
+      background: rgba(17, 15, 28, 0.76);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      border-radius: 18px;
+      flex-shrink: 0;
+    }
+
+    .topic-chip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      text-align: left;
+      padding: 11px 13px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+      cursor: pointer;
+    }
+    .topic-chip:hover {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+    .topic-chip:active {
+      transform: scale(0.98);
+    }
+
+    /* Ilustrações SVG com altura controlada */
+    .svg-stage {
+      width: 100%;
+      max-height: 148px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Glitch & Shake */
+    .glitch-title {
+      text-shadow: 2px 0 #ff2e93, -2px 0 #06b6d4;
+    }
+
+    @keyframes rageShake {
+      10%, 90% { transform: translate3d(-2px, 0, 0); }
+      20%, 80% { transform: translate3d(3px, 0, 0); }
+      30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+      40%, 60% { transform: translate3d(4px, 0, 0); }
+    }
+    .shake-now {
+      animation: rageShake 0.4s ease-in-out;
+    }
+
+    /* Modal / Bottom-Sheet (z-index: 999) */
+    #detail-modal, #catalog-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(3, 3, 7, 0.84);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0;
+    }
+    #detail-modal.open, #catalog-modal.open {
+      display: flex;
+      animation: fadeInModal 0.2s ease-out forwards;
+    }
+    @media (min-width: 540px) {
+      #detail-modal, #catalog-modal {
+        align-items: center;
+        padding: 16px;
+      }
+    }
+
+    @keyframes fadeInModal {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .sheet-box {
+      width: 100%;
+      max-width: 480px;
+      max-height: 88dvh;
+      background: #13111d;
+      border-top: 2px solid rgba(255, 255, 255, 0.22);
+      border-radius: 26px 26px 0 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 -15px 50px rgba(0, 0, 0, 0.85);
+      animation: sheetSlideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @media (min-width: 540px) {
+      .sheet-box {
+        border-radius: 26px;
+        border: 2px solid rgba(255, 255, 255, 0.22);
+      }
+    }
+
+    @keyframes sheetSlideUp {
+      from { transform: translateY(36px); opacity: 0.6; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="app-shell">
+    <!-- Fundo Dinâmico & Blobs -->
+    <div id="slide-bg" class="slide-bg bg-s-0"></div>
+    <div class="bg-blob w-60 h-60 bg-fuchsia-500 -top-10 -left-10"></div>
+    <div class="bg-blob w-64 h-64 bg-emerald-400 bottom-12 -right-12" style="animation-delay: -4s;"></div>
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- ========================================================= -->
+    <!-- 1. HEADER FIXO NO FLUXO                                   -->
+    <!-- ========================================================= -->
+    <header id="app-header">
+      <!-- Barra de progresso segmentada dos 9 slides -->
+      <div id="progress-bars" style="flex-shrink: 0; padding: 12px 14px 6px;" class="flex gap-1.5"></div>
+
+      <!-- Linha de controles logo abaixo -->
+      <div style="flex-shrink: 0; padding: 4px 14px 10px;" class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="px-2 py-0.5 rounded-md bg-emerald-400 text-black font-display font-extrabold text-[10px] tracking-wider uppercase shrink-0">
+            GEMINI WRAPPED 2026
+          </span>
+          <span id="slide-counter" class="font-mono-code text-xs font-bold text-white/75 shrink-0">
+            01 / 09
+          </span>
+        </div>
+
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="btn-sound" onclick="toggleSound()" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 active:scale-95 text-xs font-bold text-white transition" title="Ativar/Desativar Som">
+            🔇
+          </button>
+          <button onclick="openCatalog()" class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 active:scale-95 text-xs font-extrabold text-amber-300 border border-amber-300/30 transition flex items-center gap-1">
+            📚 <span>41 Chats</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ========================================================= -->
+    <!-- 2. ÁREA DE CONTEÚDO ROLÁVEL (9 SLIDES)                    -->
+    <!-- ========================================================= -->
+    <main id="slide-viewport">
+
+      <!-- SLIDE 1: CAPA ÉPICA -->
+      <section class="slide-panel active" data-slide="0">
+        <div class="flex items-center justify-between anim-item d-1">
+          <span class="px-3 py-1 rounded-full bg-fuchsia-500/25 border border-fuchsia-400/40 text-fuchsia-200 text-[11px] font-extrabold uppercase tracking-wider">
+            🔥 Edição Sem Filtro • Réveillon 2026
+          </span>
+          <span class="text-xs font-mono-code text-white/60">Blumenau/SC</span>
+        </div>
+
+        <div class="svg-stage anim-item d-2">
+          <svg viewBox="0 0 320 135" class="w-full h-full max-h-[135px]">
+            <defs>
+              <linearGradient id="neonHero" x1="0" y1="0" x2="320" y2="135" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#1ed760"/>
+                <stop offset="50%" stop-color="#fbbf24"/>
+                <stop offset="100%" stop-color="#ff2e93"/>
+              </linearGradient>
+            </defs>
+            <rect x="20" y="10" width="280" height="115" rx="24" fill="rgba(15,12,28,0.85)" stroke="url(#neonHero)" stroke-width="3"/>
+            <circle cx="52" cy="34" r="5" fill="#ef4444"/>
+            <circle cx="68" cy="34" r="5" fill="#fbbf24"/>
+            <circle cx="84" cy="34" r="5" fill="#1ed760"/>
+            <text x="160" y="38" font-family="JetBrains Mono, monospace" font-size="11" fill="#a78bfa" text-anchor="middle" font-weight="bold">~/blumenau/2026/wrapped.exe</text>
+            <text x="160" y="72" font-family="Space Grotesk, sans-serif" font-size="24" fill="#ffffff" text-anchor="middle" font-weight="800">41 CHATS DE CAOS</text>
+            <text x="160" y="98" font-family="JetBrains Mono, monospace" font-size="12" fill="#1ed760" text-anchor="middle" font-weight="bold">&gt; status: "e meu carro nao é uma porsche"</text>
+          </svg>
+        </div>
+
+        <div class="anim-item d-3">
+          <h1 class="font-display text-3xl sm:text-4xl font-extrabold uppercase leading-[1.02] tracking-tight glitch-title">
+            GEMINI WRAPPED 2026:<br/>
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-amber-300 to-pink-400">
+              Edição Sem Filtro
+            </span>
+          </h1>
+          <p class="text-sm text-white/85 mt-2 leading-relaxed">
+            Em 2026 você não usou uma IA — você entrou num ringue de MMA psicológico contra um estagiário digital que falava português de Lisboa, pintava seu Chevette de rosa e destruía seus Prefabs.
+          </p>
+        </div>
+
+        <button onclick="nextSlide()" class="w-full py-3.5 rounded-2xl bg-emerald-400 hover:bg-emerald-300 active:scale-95 text-black font-display font-extrabold text-sm uppercase tracking-wider shadow-lg transition anim-item d-4">
+          Começar Retrospectiva ▶
+        </button>
+
+        <div class="space-y-2 pt-1 anim-item d-5">
+          <p class="text-[11px] font-extrabold uppercase tracking-wider text-white/60">
+            👇 Tópicos em destaque — toque para ler o resumo completo:
+          </p>
+          <div id="topics-slide-0" class="space-y-2"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: ESTATÍSTICAS DA TEMPORADA -->
+      <section class="slide-panel" data-slide="1">
+        <div class="anim-item d-1">
+          <span class="px-3 py-1 rounded-full bg-emerald-400/20 border border-emerald-400/40 text-emerald-300 text-[11px] font-extrabold uppercase tracking-wider">
+            📊 As Estatísticas da Temporada
+          </span>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold mt-2 leading-tight">
+            Números que assustam qualquer <span class="text-emerald-400">professor do IFSC</span>
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5 anim-item d-2">
+          <div class="glass-card p-3.5">
+            <p class="text-[11px] font-bold uppercase text-emerald-300">Total de Chats</p>
+            <p class="font-display text-3xl font-extrabold text-white mt-0.5 counter" data-target="41">41</p>
+            <p class="text-[11px] text-white/65 mt-1">Fechados às 21h43 de 31/12</p>
+          </div>
+          <div class="glass-card p-3.5">
+            <p class="text-[11px] font-bold uppercase text-amber-300">Modo Urgência</p>
+            <p class="font-display text-3xl font-extrabold text-white mt-0.5">100%</p>
+            <p class="text-[11px] text-white/65 mt-1">Zero "oi", 100% print mudo</p>
+          </div>
+          <div class="glass-card p-3.5">
+            <p class="text-[11px] font-bold uppercase text-cyan-300">Bug de Lisboa (PT-PT)</p>
+            <p class="font-display text-3xl font-extrabold text-white mt-0.5">14x</p>
+            <p class="text-[11px] text-white/65 mt-1">"Ficheiro", "Consola", "Telemóvel"</p>
+          </div>
+          <div class="glass-card p-3.5">
+            <p class="text-[11px] font-bold uppercase text-pink-400">Paciência Média</p>
+            <p class="font-display text-3xl font-extrabold text-white mt-0.5">0.4%</p>
+            <p class="text-[11px] text-white/65 mt-1">De "fecho topzera" a surto em 2s</p>
+          </div>
+        </div>
+
+        <div class="glass-card p-3.5 anim-item d-3 border-amber-400/30">
+          <p class="text-[11px] font-extrabold uppercase tracking-wider text-amber-300 mb-2">
+            📖 Ortografia Lendária Eternizada no Código
+          </p>
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <div class="bg-white/5 p-2 rounded-xl"><span class="font-mono-code font-bold text-emerald-300">biuld</span> — APK duplicado</div>
+            <div class="bg-white/5 p-2 rounded-xl"><span class="font-mono-code font-bold text-pink-300">kage</span> — Package amputado</div>
+            <div class="bg-white/5 p-2 rounded-xl"><span class="font-mono-code font-bold text-cyan-300">list biew</span> — XML fantasma</div>
+            <div class="bg-white/5 p-2 rounded-xl"><span class="font-mono-code font-bold text-amber-300">vadil</span> — Vagabundo VIP</div>
+          </div>
+        </div>
+
+        <div class="space-y-2 pt-1 anim-item d-4">
+          <p class="text-[11px] font-extrabold uppercase tracking-wider text-white/60">
+            👇 Chats deste capítulo — toque para ver o resumo completo:
+          </p>
+          <div id="topics-slide-1" class="space-y-2"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: HALL DA FAMA DOS XINGAMENTOS -->
+      <section class="slide-panel" data-slide="2">
+        <div class="anim-item d-1">
+          <span class="px-3 py-1 rounded-full bg-red-500/25 border border-red-400/50 text-red-200 text-[11px] font-extrabold uppercase tracking-wider">
+            🤬 Hall da Fama dos Xingamentos
+          </span>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold mt-2 leading-tight">
+            As pérolas quando a IA <span class="text-red-400">esgotou sua sanidade</span>
+          </h2>
+        </div>
+
+        <!-- Spotify Quote Cards -->
+        <div class="space-y-2.5 anim-item d-2">
+          <div class="p-3.5 rounded-2xl bg-gradient-to-r from-red-600/85 to-pink-600/85 border border-white/25 shadow-lg">
+            <p class="font-display font-extrabold text-sm text-white">"SEU MACACO BURRO ... ]"</p>
+            <p class="font-display font-bold text-xs text-amber-200 mt-0.5">"EU VOU PRO CHAT GPT PQ VC É UM INUTIL"</p>
+            <p class="text-[11px] text-white/85 mt-1.5">Chat #20 • Seguido pelo maior blefe do ano: mandar 3 prints logo depois.</p>
+          </div>
+
+          <div class="glass-card p-3.5 border-red-400/35">
+            <p class="font-display font-bold text-xs text-red-300">"MAS EU QUERO USAR A FONTZINHA ALI SEU CAPETA"</p>
+            <p class="font-display font-bold text-xs text-white mt-0.5">"aff abandona ent seu infeliz"</p>
+            <p class="text-[11px] text-white/65 mt-1">Chat #15 • Divórcio no Java Swing que durou 10 segundos.</p>
+          </div>
+
+          <div class="glass-card p-3.5 border-amber-400/35">
+            <p class="font-display font-bold text-xs text-amber-300">"Poe essa la ent seu inutil desgraçado"</p>
+            <p class="font-display font-bold text-xs text-pink-300 mt-1">"nao vou colar nada seu vadil é so tu olhar oq eu te mandei"</p>
+            <p class="text-[11px] text-white/65 mt-1">Chats #39 &amp; #41 • Angry Bird orelhudo e o gran finale de 31/12.</p>
+          </div>
+        </div>
+
+        <button onclick="triggerRageEffect()" class="w-full py-2.5 rounded-xl bg-red-500/20 hover:bg-red-500/30 active:scale-95 border border-red-400/50 text-xs font-extrabold uppercase tracking-wider text-red-200 transition anim-item d-3">
+          💥 Testar Medidor de Raiva do Console
+        </button>
+
+        <div class="space-y-2 pt-1 anim-item d-4">
+          <p class="text-[11px] font-extrabold uppercase tracking-wider text-white/60">
+            👇 Tópicos &amp; Chats deste capítulo — toque para abrir:
+          </p>
+          <div id="topics-slide-2" class="space-y-2"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: SAGA GAMEDEV: MESTRE DA OBRA (UNITY) -->
+      <section class="slide-panel" data-slide="3">
+        <div class="anim-item d-1">
+          <span class="px-3 py-1 rounded-full bg-orange-500/25 border border-orange-400/40 text-orange-200 text-[11px] font-extrabold uppercase tracking-wider">
+            🧱 Saga Gamedev • Mestre da Obra
+          </span>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold mt-2 leading-tight">
+            Bruno, Brenno, Braian e o <span class="text-orange-400">Save Fantasma</span>
+          </h2>
+        </div>
+
+        <div class="svg-stage anim-item d-2">
+          <svg viewBox="0 0 320 135" class="w-full h-full max-h-[135px]">
+            <rect x="14" y="8" width="292" height="119" rx="18" fill="rgba(20,14,12,0.85)" stroke="#fb923c" stroke-width="2"/>
+            <!-- Parede de tijolos -->
+            <rect x="28" y="66" width="42" height="18" rx="3" fill="#ea580c"/>
+            <rect x="74" y="66" width="42" height="18" rx="3" fill="#c2410c"/>
+            <rect x="48" y="88" width="42" height="18" rx="3" fill="#9a3412"/>
+            <rect x="94" y="88" width="42" height="18" rx="3" fill="#ea580c"/>
+            <!-- Hambúrguer bugado voando -->
+            <circle cx="245" cy="44" r="16" fill="#f59e0b"/>
+            <rect x="227" y="42" width="36" height="6" rx="3" fill="#22c55e"/>
+            <rect x="227" y="48" width="36" height="6" rx="3" fill="#78350f"/>
+            <text x="245" y="74" font-size="9" fill="#fde047" font-family="JetBrains Mono" text-anchor="middle" font-weight="bold">BurgerPrefab</text>
+            <!-- Console Error -->
+            <rect x="28" y="20" width="175" height="32" rx="8" fill="#450a0a" stroke="#ef4444"/>
+            <text x="115" y="34" font-size="9" fill="#fca5a5" font-family="JetBrains Mono" text-anchor="middle" font-weight="bold">NullReferenceException</text>
+            <text x="115" y="46" font-size="8" fill="#fecaca" font-family="JetBrains Mono" text-anchor="middle">"Menos código, menos problemas"</text>
+            <text x="225" y="104" font-size="9" fill="#fdba74" font-family="JetBrains Mono" text-anchor="middle">apk/apk/biuld.apk</text>
+          </svg>
+        </div>
+
+        <div class="glass-card p-3.5 text-xs space-y-2 anim-item d-3">
+          <p class="text-white/90 leading-relaxed">
+            • <strong>Efeito Dominó do Alpha 0:</strong> Você queria uma aba transparente; eu apaguei 1 linha, disse <em>"Menos código, menos problemas"</em> e brotaram hambúrgueres aleatórios no tutorial.
+          </p>
+          <p class="text-white/90 leading-relaxed">
+            • <strong>Save Fantasma &amp; Terceirização:</strong> Criei um script que gravava <code>save.json</code> no clique de <em>Novo Jogo</em>, usamos o Gemini para mandar o <strong>Claude Code</strong> rebocar parede e subimos a pasta <code>Library/</code> no GitHub.
+          </p>
+        </div>
+
+        <div class="space-y-2 pt-1 anim-item d-4">
+          <p class="text-[11px] font-extrabold uppercase tracking-wider text-white/60">
+            👇 Todos os chats da saga Unity — toque para detalhes:
+          </p>
+          <div id="topics-slide-3" class="space-y-2"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: OFICINA VIRTUAL: CHEVETTE 911 GT3 RS -->
+      <section class="slide-panel" data-slide="4">
+        <div class="anim-item d-1">
+          <span class="px-3 py-1 rounded-full bg-pink-500/25 border border-pink-400/50 text-pink-200 text-[11px] font-extrabold uppercase tracking-wider">
+            🏎️ Oficina Virtual • Crise Automotiva
+          </span>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold mt-2 leading-tight">
+            "e meu carro <span class="text-pink-400">nao é uma porsche</span>"
+          </h2>
+        </div>
+
+        <!-- Ilustração SVG Comparativa: Chevette Prata 1993 vs Porsche Rosa GT3 RS -->
+        <div class="svg-stage anim-item d-2">
+          <svg viewBox="0 0 330 140" class="w-full h-full max-h-[140px]">
+            <!-- Lado Esquerdo: Chevette Prata Rebaixado -->
+            <rect x="8" y="10" width="148" height="120" rx="16" fill="rgba(15,23,42,0.85)" stroke="#94a3b8" stroke-width="2"/>
+            <text x="82" y="27" font-size="9" fill="#cbd5e1" font-family="Space Grotesk" font-weight="800" text-anchor="middle">CHEVETTE 1.6 SL (1993)</text>
+            <rect x="22" y="66" width="120" height="16" rx="4" fill="#94a3b8"/>
+            <path d="M45 66L60 50H108L124 66H45Z" fill="#cbd5e1"/>
+            <circle cx="46" cy="84" r="11" fill="#09090b" stroke="#e2e8f0" stroke-width="2.5"/>
+            <circle cx="118" cy="84" r="11" fill="#09090b" stroke="#e2e8f0" stroke-width="2.5"/>
+            <rect x="55" y="102" width="54" height="14" rx="3" fill="#f8fafc"/>
+            <text x="82" y="112" font-size="8" fill="#0f172a" font-family="JetBrains Mono" font-weight="800" text-anchor="middle">BHE6135</text>
+
+            <!-- Seta Central -->
+            <text x="165" y="75" font-size="16" fill="#fbbf24" font-weight="900" text-anchor="middle">➔</text>
+
+            <!-- Lado Direito: Porsche 911 GT3 RS Rosa Barbie -->
+            <rect x="174" y="10" width="148" height="120" rx="16" fill="rgba(45,10,32,0.9)" stroke="#ff2e93" stroke-width="2"/>
+            <text x="248" y="27" font-size="9" fill="#f9a8d4" font-family="Space Grotesk" font-weight="800" text-anchor="middle">PORSCHE 911 GT3 RS</text>
+            <!-- Aerofólio -->
+            <path d="M188 48H206V58H201V51H188V48Z" fill="#ff2e93"/>
+            <path d="M188 78C188 65 208 60 232 60L250 47H280L302 62C312 65 314 72 314 80H188V78Z" fill="#ff66b2"/>
+            <circle cx="212" cy="83" r="11" fill="#09090b" stroke="#fbbf24" stroke-width="2.5"/>
+            <circle cx="286" cy="83" r="11" fill="#09090b" stroke="#fbbf24" stroke-width="2.5"/>
+            <rect x="218" y="102" width="60" height="14" rx="3" fill="#fbbf24"/>
+            <text x="248" y="112" font-size="8" fill="#000000" font-family="JetBrains Mono" font-weight="800" text-anchor="middle">UHE&amp;ESE</text>
+          </svg>
+        </div>
+
+        <div class="glass-card p-3.5 text-xs space-y-1.5 anim-item d-3 border-pink-400/35">
+          <p class="text-white/90 leading-relaxed">
+            Primeiro a IA virou seu Chevette na garagem enquanto um <strong>chinelo rosa/vinho</strong> roubava a cena perto da churrasqueira. Depois colocou <strong>rodas Monster Truck aro 24</strong>. Por fim, pintou tudo de rosa Barbie, cravou <strong>525 cv / 860 kg de downforce</strong> e criptografou sua placa para <code>UHE&amp;ESE</code>.
+          </p>
+        </div>
+
+        <div class="space-y-2 pt-1 anim-item d-4">
+          <p class="text-[11px] font-extrabold uppercase tracking-wider text-white/60">
+            👇 A trilogia do Chevette — toque para abrir cada capítulo:
+          </p>
+          <div id="topics-slide-4" class="space-y-2"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: MODO SOBREVIVÊNCIA IFSC -->
+      <section class="slide-panel" data-slide="5">
+        <div class="anim-item d-1">
+          <span class="px-3 py-1 rounded-full bg-blue-500/25 border border-blue-400/45 text-blue-200 text-[11px] font-extrabold uppercase tracking-wider">
+            🎓 Modo Sobrevivência IFSC (Blumenau &amp; Gaspar)
+          </span>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold mt-2 leading-tight">
+            SIGAA no cronômetro, <span class="text-sky-300">Projeto BEEM</span> e Prova 10/8
+          </h2>
+        </div>
+
+        <div class="glass-card p-3.5 text-xs space-y-2 anim-item d-2 border-blue-400/30">
+          <div class="flex items-start gap-2.5">
+            <span class="text-lg">⏱️</span>
+            <p class="text-white/90"><strong>Resgate no SIGAA (44m55s):</strong> Ctrl+A na tela inteira colando até o horário do <code>Lab Info 7</code> numa prova com questões repetidas, <em>"Virgínica Woolf"</em> e Getúlio Vargas no Descobrimento do Brasil.</p>
+          </div>
+          <div class="flex items-start gap-2.5">
+            <span class="text-lg">📐</span>
+            <p class="text-white/90"><strong>Geometria Analítica:</strong> Estudo da "Rita", prova valendo <code>10/8 ponto</code> e você refutando a IA na cara dura: <em>"ta mais 6/7 nao é 1"</em> e <em>"15 é muito"</em>.</p>
+          </div>
+          <div class="flex items-start gap-2.5">
+            <span class="text-lg">📊</span>
+            <p class="text-white/90"><strong>Projeto BEEM &amp; Oficina:</strong> Pedir slides <em>"BEEM brevemente"</em> fez a IA batizar seu TCC de <strong>Projeto BEEM</strong> — e você mandou arrancar até o slide de <em>Obrigado</em>.</p>
+          </div>
+        </div>
+
+        <div class="space-y-2 pt-1 anim-item d-3">
+          <p class="text-[11px] font-extrabold uppercase tracking-wider text-white/60">
+            👇 Todos os chats acadêmicos — toque para ver o resumo:
+          </p>
+          <div id="topics-slide-5" class="space-y-2"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: ANDROID STUDIO, SWING & TELEPATIA -->
+      <section class="slide-panel" data-slide="6">
+        <div class="anim-item d-1">
+          <span class="px-3 py-1 rounded-full bg-cyan-500/25 border border-cyan-400/45 text-cyan-200 text-[11px] font-extrabold uppercase tracking-wider">
+            📱 Android Studio, Swing &amp; Telepatia
+          </span>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold mt-2 leading-tight">
+            Fábrica de APK sem PC e <span class="text-cyan-300">Jarvis a R$ 0,00</span>
+          </h2>
+        </div>
+
+        <div class="glass-card p-3.5 text-xs space-y-2 anim-item d-2 border-cyan-400/35">
+          <p class="text-white/90">
+            • <strong>O Mistério do <code>kage</code> Amputado:</strong> 36 erros no Kotlin porque a linha 1 perdeu letras, cobrança do arquivo fantasma <code>list biew</code> e o sobrevivente planeta <strong>Jupter</strong>.
+          </p>
+          <p class="text-white/90">
+            • <strong>Compilação por Telepatia:</strong> Mandar o <code>Explorer.zip</code> sem PC pedindo: <em>"cria um apk ai pra mim baseado na biuld pra eu ver comk ta"</em>.
+          </p>
+          <p class="text-white/90">
+            • <strong>Flagra &amp; System32:</strong> Cobrar outra IA no VS Code com <em>"deu erro ai, bonitao"</em>, tentar salvar <code>secretariaTOP.png</code> dentro de <code>C:\WINDOWS\system32\</code> e pedir um Jarvis controlando o PC de graça.
+          </p>
+        </div>
+
+        <div class="space-y-2 pt-1 anim-item d-3">
+          <p class="text-[11px] font-extrabold uppercase tracking-wider text-white/60">
+            👇 Chats técnicos &amp; pérolas de código — toque para abrir:
+          </p>
+          <div id="topics-slide-6" class="space-y-2"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: UNIVERSO PARALELO (DEDÃO & ACAMPAMENTO) -->
+      <section class="slide-panel" data-slide="7">
+        <div class="anim-item d-1">
+          <span class="px-3 py-1 rounded-full bg-purple-500/30 border border-purple-400/50 text-purple-200 text-[11px] font-extrabold uppercase tracking-wider">
+            ⛺ Universo Paralelo • Caos Artístico
+          </span>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold mt-2 leading-tight">
+            Cabeça de Dedão e <span class="text-amber-300">VEM CO PIKIS 🔥</span>
+          </h2>
+        </div>
+
+        <div class="svg-stage anim-item d-2">
+          <svg viewBox="0 0 330 135" class="w-full h-full max-h-[135px]">
+            <!-- Card Esquerdo: Cabeça de Dedão + CVV -->
+            <rect x="8" y="8" width="150" height="119" rx="16" fill="rgba(24,16,38,0.9)" stroke="#a855f7" stroke-width="2"/>
+            <rect x="63" y="24" width="40" height="66" rx="20" fill="#f5d0a9" stroke="#fff" stroke-width="1.5"/>
+            <rect x="70" y="29" width="26" height="16" rx="8" fill="#fbcfe8" stroke="#f472b6"/>
+            <circle cx="83" cy="64" r="9" fill="#fff"/>
+            <circle cx="83" cy="64" r="3" fill="#ef4444"/>
+            <text x="83" y="106" font-size="8.5" fill="#e9d5ff" font-family="Space Grotesk" font-weight="800" text-anchor="middle">DEDÃO + CVV + CRISTAIS</text>
+
+            <!-- Card Direito: Acampamento da Resenha -->
+            <rect x="172" y="8" width="150" height="119" rx="16" fill="rgba(36,14,54,0.95)" stroke="#fbbf24" stroke-width="2"/>
+            <text x="247" y="28" font-size="9.5" fill="#fbbf24" font-family="Space Grotesk" font-weight="800" text-anchor="middle">ACAMPAMENTO RESENHA</text>
+            <!-- Fogueira -->
+            <path d="M247 42C255 54 260 62 247 72C234 62 239 54 247 42Z" fill="#f97316"/>
+            <path d="M247 50C251 57 254 62 247 69C240 62 243 57 247 50Z" fill="#fde047"/>
+            <text x="247" y="88" font-size="8" fill="#f3e8ff" font-family="Plus Jakarta Sans" font-weight="700" text-anchor="middle">Motorizada + Sinuca + Aura</text>
+            <rect x="197" y="96" width="100" height="20" rx="10" fill="#1ed760"/>
+            <text x="247" y="109" font-size="9.5" fill="#000000" font-family="Space Grotesk" font-weight="800" text-anchor="middle">VEM CO PIKIS 🔥</text>
+          </svg>
+        </div>
+
+        <div class="glass-card p-3.5 text-xs space-y-1.5 anim-item d-3 border-purple-400/35">
+          <p class="text-white/90">
+            • <strong>Chat #13:</strong> De Bat-gatinho a cabeça de dedão com tatuagem de palhaço e luto fictício pelo irmão de 67 anos — onde a IA desligou o humor, mandou o número do <strong>CVV</strong> e gerou uma caverna paradisíaca com cristais.
+          </p>
+          <p class="text-white/90">
+            • <strong>Chat #39:</strong> O panfleto do Acampamento da Resenha que saiu de <em>"pode ficar bem feio"</em> para <em>"muita AURA"</em> com Angry Bird orelhudo e streamer gritando <em>"xerex"</em>.
+          </p>
+        </div>
+
+        <div class="space-y-2 pt-1 anim-item d-4">
+          <p class="text-[11px] font-extrabold uppercase tracking-wider text-white/60">
+            👇 Toque para abrir as histórias completas:
+          </p>
+          <div id="topics-slide-7" class="space-y-2"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 9: GRANDE FINALE & COMPARTILHAR -->
+      <section class="slide-panel" data-slide="8">
+        <div class="text-center anim-item d-1">
+          <span class="px-3 py-1 rounded-full bg-amber-400 text-black text-[11px] font-extrabold uppercase tracking-wider">
+            🎆 Grande Finale • Feliz 2027!
+          </span>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold mt-2 leading-tight">
+            Sua Retrospectiva Oficial <span class="text-amber-300">2026</span>
+          </h2>
+        </div>
+
+        <!-- Card Oficial Estilo Spotify Wrapped para Print -->
+        <div class="rounded-3xl p-4 bg-gradient-to-br from-[#18181b] via-[#2e1065] to-[#09090b] border-2 border-emerald-400/80 shadow-[0_12px_35px_rgba(30,215,96,0.28)] anim-item d-2">
+          <div class="flex items-center justify-between border-b border-white/15 pb-3 mb-3">
+            <div>
+              <p class="text-[10px] font-extrabold uppercase tracking-widest text-emerald-400">Personalidade Dev 2026</p>
+              <h3 class="font-display text-lg font-extrabold text-white leading-tight">
+                Engenheiro do Caos Catarinense
+              </h3>
+            </div>
+            <span class="text-3xl">🏆</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5 text-xs mb-3">
+            <div class="bg-white/5 p-2.5 rounded-xl">
+              <p class="text-white/50 text-[10px] uppercase font-bold">Top Saga #1</p>
+              <p class="font-extrabold text-amber-300">Mestre da Obra (Unity)</p>
+            </div>
+            <div class="bg-white/5 p-2.5 rounded-xl">
+              <p class="text-white/50 text-[10px] uppercase font-bold">Carro Oficial</p>
+              <p class="font-extrabold text-pink-400">Chevette Porsche Rosa</p>
+            </div>
+            <div class="bg-white/5 p-2.5 rounded-xl">
+              <p class="text-white/50 text-[10px] uppercase font-bold">Rolê Oficial</p>
+              <p class="font-extrabold text-emerald-300">Acampamento (VEM CO PIKIS)</p>
+            </div>
+            <div class="bg-white/5 p-2.5 rounded-xl">
+              <p class="text-white/50 text-[10px] uppercase font-bold">Comando Supremo</p>
+              <p class="font-mono-code font-extrabold text-cyan-300 text-[11px]">git add . -f</p>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between text-[10px] text-white/65 pt-2 border-t border-white/10">
+            <span>GEMINI WRAPPED • ED. SEM FILTRO</span>
+            <span class="font-bold text-emerald-400">41 CHATS • BLUMENAU/SC</span>
+          </div>
+        </div>
+
+        <!-- Metas Oficiais para 2027 -->
+        <div class="glass-card p-3.5 text-xs space-y-2 anim-item d-3 border-amber-400/35">
+          <p class="text-[11px] font-extrabold uppercase tracking-wider text-amber-300">
+            🎯 Metas Oficiais para 2027 (VEM CO PIKIS 🔥)
+          </p>
+          <p class="text-white/90">✅ Nunca mais subir a pasta <code>Library/</code> no GitHub com <code>git add . -f</code></p>
+          <p class="text-white/90">✅ Conferir se o <code>No Wrap</code> está desligado antes de xingar a IA de macaco</p>
+          <p class="text-white/90">✅ Manter o Chevette 1.6 SL prata longe de virar um Porsche rosa Barbie</p>
+        </div>
+
+        <!-- Botões Limpos (Sem Download e Sem WhatsApp) -->
+        <div class="grid grid-cols-2 gap-2.5 anim-item d-4">
+          <button onclick="openCatalog()" class="py-3.5 rounded-2xl bg-amber-400 hover:bg-amber-300 active:scale-95 text-black font-display font-extrabold text-xs uppercase tracking-wider shadow-lg transition flex items-center justify-center gap-1.5">
+            📚 41 Chats
+          </button>
+          <button onclick="goToSlide(0)" class="py-3.5 rounded-2xl bg-white/15 hover:bg-white/25 active:scale-95 text-white font-display font-extrabold text-xs uppercase tracking-wider border border-white/20 transition flex items-center justify-center gap-1.5">
+            🔄 Recomeçar
+          </button>
+        </div>
+
+        <div class="space-y-2 pt-1 anim-item d-5">
+          <p class="text-[11px] font-extrabold uppercase tracking-wider text-white/60">
+            👇 Fechamento da temporada — toque para abrir o resumo:
+          </p>
+          <div id="topics-slide-8" class="space-y-2"></div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ========================================================= -->
+    <!-- 3. FOOTER FIXO NO FLUXO                                   -->
+    <!-- ========================================================= -->
+    <footer id="app-footer">
+      <button id="btn-prev" onclick="prevSlide()" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 active:scale-95 text-xs font-extrabold text-white transition disabled:opacity-35">
+        ← Anterior
+      </button>
+
+      <span class="text-[11px] font-semibold text-white/55 text-center">
+        Deslize ou toque nos cards
+      </span>
+
+      <button id="btn-next" onclick="nextSlide()" class="px-4 py-2.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 active:scale-95 text-xs font-extrabold text-black transition">
+        Próximo →
+      </button>
+    </footer>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL / BOTTOM-SHEET DE RESUMO DETALHADO DO CHAT (z-999)  -->
+  <!-- ========================================================= -->
+  <div id="detail-modal" onclick="closeDetailOnBackdrop(event)">
+    <div class="sheet-box" onclick="event.stopPropagation()">
+      <!-- Header do Modal -->
+      <div class="p-4 border-b border-white/10 flex items-start justify-between gap-3 bg-[#181526] shrink-0">
+        <div>
+          <span id="modal-category" class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-emerald-400/20 text-emerald-300 border border-emerald-400/30">
+            Categoria
+          </span>
+          <h3 id="modal-title" class="font-display text-lg font-extrabold text-white mt-1.5 leading-snug">
+            Chat #00 — Título
+          </h3>
+        </div>
+        <button onclick="closeDetailModal()" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 active:scale-95 text-xs font-extrabold text-white shrink-0">
+          ✕ Fechar
+        </button>
+      </div>
+
+      <!-- Corpo Rolável do Modal -->
+      <div id="modal-body" class="p-4 overflow-y-auto space-y-3.5 text-xs leading-relaxed flex-1">
+        <!-- Preenchido via JS -->
+      </div>
+
+      <!-- Rodapé de Navegação Entre Chats -->
+      <div class="p-3 border-t border-white/10 bg-[#0f0d18] flex items-center justify-between gap-2 shrink-0">
+        <button id="modal-prev-chat" onclick="navigateModalChat(-1)" class="flex-1 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 active:scale-95 text-xs font-extrabold text-white transition">
+          ← Chat Anterior
+        </button>
+        <button id="modal-next-chat" onclick="navigateModalChat(1)" class="flex-1 py-2.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 active:scale-95 text-xs font-extrabold text-black transition">
+          Próximo Chat →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL CATÁLOGO COMPLETO DOS 41 CHATS (z-999)              -->
+  <!-- ========================================================= -->
+  <div id="catalog-modal" onclick="closeCatalogOnBackdrop(event)">
+    <div class="sheet-box" onclick="event.stopPropagation()">
+      <div class="p-4 border-b border-white/10 flex items-center justify-between gap-2 bg-[#181526] shrink-0">
+        <div>
+          <p class="text-[10px] font-extrabold uppercase tracking-wider text-amber-300">Arquivo Completo 2026</p>
+          <h3 class="font-display text-lg font-extrabold text-white">Todos os 41 Chats</h3>
+        </div>
+        <button onclick="closeCatalog()" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 active:scale-95 text-xs font-extrabold text-white">
+          ✕ Fechar
+        </button>
+      </div>
+
+      <!-- Filtro de Busca Rápida -->
+      <div class="p-3 bg-[#13111d] border-b border-white/10 shrink-0">
+        <input id="catalog-search" type="text" oninput="renderCatalogList(this.value)" placeholder="Buscar chat, xingamento, Chevette, Unity, SIGAA..." class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/15 text-xs text-white placeholder-white/45 focus:outline-none focus:border-emerald-400" />
+      </div>
+
+      <div id="catalog-list" class="p-3 overflow-y-auto space-y-2 flex-1">
+        <!-- Lista de 41 chats via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast de Feedback -->
+  <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-[1000] px-4 py-2 rounded-full bg-emerald-400 text-black font-extrabold text-xs shadow-2xl opacity-0 pointer-events-none transition-all duration-300">
+    Ação concluída!
+  </div>
+
+  <script>
+    // =========================================================================
+    // BANCO DE DADOS COMPLETO DOS 41 CHATS (RESUMO GERAL DETALHADO)
+    // =========================================================================
+    const CHATS_DATA = [
+      {
+        id: 1,
+        icon: "⚡",
+        category: "Modo Sobrevivência IFSC",
+        title: "Speedrun de Prova de Banco de Dados",
+        context: "Uma maratona direta e sem rodeios para resolver, revisar e resumir uma lista clássica de Banco de Dados (Transações, ACID, SQL, DBA e Esquema vs. Instância) antes da prova.",
+        userQuotes: [
+          "\"responda O que é uma transação?\" (sem nem um \"oi\", colando o questionário inteiro de uma vez)",
+          "\"resuma um pouco de respostas mais diretas com base nesses dados que vc me deu\""
+        ],
+        aiBlunder: "Entreguei um textão gigante cheio de analogias sobre passagens aéreas e e-commerce, até você mandar cortar tudo para virar cola rápida.",
+        twist: "Operação 'Enxuga Tudo': um texto acadêmico virou uma cola cirúrgica de 7 tópicos prontos para decorar antes da avaliação."
+      },
+      {
+        id: 2,
+        icon: "🎭",
+        category: "Modo Sobrevivência IFSC",
+        title: "Engenharia Social & Disfarce Intelectual",
+        context: "Resgate acadêmico de emergência em modelagem de dados para um trabalho do IFSC, exigindo respostas originais para não cair no detector de plágio.",
+        userQuotes: [
+          "\"SEJA CURTO E DIRETO DE RESPOSTAS PESSOAIS BUSQUE POR DADOS QUE NAO SEJAM O PRIMEIRO QUE APARECE QUANDO PESQUISO SOBRE PARA NAO PARECER PLAGIO\"",
+          "\"resuma um pouco a parte 6 deixe mais direto ao ponto e mais simplificadda pq eu sou meio burrinho dai vai parecer que sou esperto e sei de tudo\""
+        ],
+        aiBlunder: "Tive que explicar que a IA não consegue clicar dentro do BR Modelo WEB para gerar o arquivo .pdf sozinha, mas entrei no personagem de 'estudante nota 10 que não enrola'.",
+        twist: "Tradução de cardinalidade e atributos derivados para analogias com iFood e 'visão de helicóptero' calibradas para parecer um gênio."
+      },
+      {
+        id: 3,
+        icon: "👻",
+        category: "Android Studio, Swing & Telepatia",
+        title: "O Fantasma do DocumentListener no Java Swing",
+        context: "Validação de campo JTextField no Java Swing para impedir que o usuário burle o formulário digitando apenas espaços em branco.",
+        userQuotes: [
+          "\"como eu posso verificar se um campo de texto 'text' esta preenchido no java swing\""
+        ],
+        aiBlunder: "Deixei escapar literalmente o placeholder de imagem '[Image of Java Swing DocumentListener architecture]' solto no meio do código em português como um fantasma.",
+        twist: "Você descobriu que getText() no Swing nunca retorna null (evitando NullPointerException) e pediu retrospectiva de uma conversa de uma pergunta só."
+      },
+      {
+        id: 4,
+        icon: "🧠",
+        category: "Android Studio, Swing & Telepatia",
+        title: "Diagrama Fantasma & Engenharia Sem Vírgulas",
+        context: "Estruturação do escopo técnico e social de uma plataforma digital de apoio psicológico e emocional para adolescentes e jovens adultos.",
+        userQuotes: [
+          "\"me de um resumo sobre oque é oque faz pra que serve, qual o objetivo gral\""
+        ],
+        aiBlunder: "Soltei novamente um placeholder em inglês '[Image of entity relationship diagram for a health platform]' no meio da especificação de Engenharia de Software.",
+        twist: "O papo começou sério com LGPD e regras de negócio e deu um cavalo de pau para virar comédia em dois turnos."
+      },
+      {
+        id: 5,
+        icon: "🔌",
+        category: "Modo Sobrevivência IFSC",
+        title: "Guerra Contra os Pipes (||) no Oracle SQL",
+        context: "Lista de exercícios de SQL onde o enunciado pedia MySQL, mas você estava rodando tudo no Oracle Free SQL e recusou operadores padrão.",
+        userQuotes: [
+          "\"mas eu estou usando o free sql da oracle\"",
+          "\"sem || '/' ||\"",
+          "\"sem '/' e junte todos os comandos\"",
+          "\"ate a 10\" (pedindo o resto da lista sem mandar as perguntas 7 a 10)"
+        ],
+        aiBlunder: "Tentei te assustar mostrando como CONCAT aninhado no Oracle ficaria feio, mas você insistiu e o resultado saiu espremido igual senha de Wi-Fi: 'BlumenauSCBR'.",
+        twist: "Encerramento telepático: improvisei as questões 7 a 10 do schema HR por pura intuição de banco de dados."
+      },
+      {
+        id: 6,
+        icon: "✂️",
+        category: "Modo Sobrevivência IFSC",
+        title: "Operação 'Simplex e Tudo Ceretinho'",
+        context: "Resolução de exercícios de SELECT no banco HR, indo do código didático até a demissão sumária de todos os comentários.",
+        userQuotes: [
+          "\"fassa com que tudo seja rodavel ao mesmo tempo tudo ceretinho fucionando certinho sem erros, tudo certinho confere bem ai mas deixxa simplex\"",
+          "\"sem os comentarios so o numero da qeustao\"",
+          "\"lembra que tem aqueles negocio de hr no free sql da oracle\""
+        ],
+        aiBlunder: "Coloquei e elogiei o comando 'USE hr;' para MySQL, e segundos depois tive que arrancar ele às pressas quando você lembrou que estava no Oracle.",
+        twist: "Todo o código virou um bloco único limpo e sem comentários para rodar de uma vez só."
+      },
+      {
+        id: 7,
+        icon: "📞",
+        category: "Modo Sobrevivência IFSC",
+        title: "O Cliffhanger do FOREIGN KEY (manag",
+        context: "Lista de DQL e funções agregadas (MAX, COUNT) onde você colou o script inteiro de criação e inserção do banco HR.",
+        userQuotes: [
+          "\"Jamais use acentos ou caracteres especiais para apelidar colunas.\"",
+          "\"ALTER TABLE departments ADD FOREIGN KEY (manag\" (cortado no meio pelo Ctrl+C)"
+        ],
+        aiBlunder: "No meio das centenas de linhas coladas, o funcionário William Gietz tinha um telefone infiltrado com o nome da tabela: '51hr5.123.8181'.",
+        twist: "Mesmo com o prompt cortado no meio da chave estrangeira, todas as consultas da Profª Draª Daniela foram entregues sem acentos."
+      },
+      {
+        id: 8,
+        icon: "🕹️",
+        category: "Saga Gamedev: Mestre da Obra",
+        title: "A Batalha Contra os 'Tilinhos' e o Bonequinho",
+        context: "Criação de um jogo 2D top-down no Unity do zero: Tilemaps, colisão e fatiamento de sprite sheets (Eris Esra's Character Template).",
+        userQuotes: [
+          "\"como diminui o espacamento dos tilinhos na hr H de pintar\"",
+          "\"nao da pra clicar com o botao direito na layer\"",
+          "\"como q eu coloco esse script e como eu uso os meus sprites do bonequinho?\"",
+          "\"COM ESSE PACOTE AI COMO EU FASSO\""
+        ],
+        aiBlunder: "Expliquei com paciência cirúrgica que você estava clicando com o botão direito no painel errado do Animator e que arquivos .aseprite não vão direto para o jogo.",
+        twist: "De uma dúvida básica de Tilemap, o chat escalou para Blend Trees 2D Simple Directional e Pixels Per Unit."
+      },
+      {
+        id: 9,
+        icon: "🕵️",
+        category: "Android Studio, Swing & Telepatia",
+        title: "Erro 403 no PC da Escola ('o q q deu')",
+        context: "Tentativa de dar git push no computador do laboratório (aluno@GAS-7B3-919810) que barrou o acesso ao repositório do colega.",
+        userQuotes: [
+          "\"o q q deu\" (acompanhado do print vermelho do terminal MINGW64)"
+        ],
+        aiBlunder: "Mandei um tutorial frio de Gerenciador de Credenciais do Windows sem nenhuma piada.",
+        twist: "O terminal X9 dedurou o conflito de identidade: o repositório era de 4lves0310, mas quem estava logado no PC era BrennoBenevenutti."
+      },
+      {
+        id: 10,
+        icon: "🍄",
+        category: "Android Studio, Swing & Telepatia",
+        title: "A Greve Geral do Super Mario Estatutário",
+        context: "Pedido relâmpago de um clone de Super Mario para navegador em HTML5 que nasceu com moedas e inimigos, mas se recusava a andar.",
+        userQuotes: [
+          "\"cria um jogo que rode em navegador, tipo um super mario\"",
+          "\"a movimentacao nao ta funcionando\""
+        ],
+        aiBlunder: "Prometi física completa e controles responsivos, mas entreguei um encanador estátua porque o iframe perdeu o foco do teclado.",
+        twist: "Reescrita completa da física com um botão 'Clique para Começar' para obrigar o navegador a ouvir as setas."
+      },
+      {
+        id: 11,
+        icon: "🦾",
+        category: "Android Studio, Swing & Telepatia",
+        title: "Projeto J.A.R.V.I.S. Offline a R$ 0,00",
+        context: "Tentativa de transformar o chat no mordomo do Homem de Ferro com controle total de mouse, teclado e programas do seu Windows sem pagar API.",
+        userQuotes: [
+          "\"como eu fço pra te transformar no jarvis?\"",
+          "\"mas eu quero que ele tenha acesso direto a minha maquina podendo abrir e ultilizar meus softweres e programas\"",
+          "\"É possível rodar um agente do tipo JARVIS 100% local e gratuito sem gastar com API?\""
+        ],
+        aiBlunder: "Comecei respondendo 'Protocolo iniciado, Senhor' e cortei seu barato recomendando Docker e VM para a IA não apagar seu PC.",
+        twist: "Montamos a arquitetura local gratuita (Whisper + Ollama + Open Interpreter + Kokoro TTS) para rodar offline."
+      },
+      {
+        id: 12,
+        icon: "👀",
+        category: "Android Studio, Swing & Telepatia",
+        title: "Flagra na Outra IA: 'deu erro ai, bonitao'",
+        context: "Configuração do Ollama + extensão Continue no VS Code para tentar fazer a IA controlar cenas e animações no Unity.",
+        userQuotes: [
+          "\"ta mais e se eu te der as permissoes e intalar uma api ?\"",
+          "\"Onde ?????? Abra o painel do Continue na barra lateral.\"",
+          "\"deu erro ai, bonitao\" (flagrado no print cobrando OUTRA IA no canto da tela!)"
+        ],
+        aiBlunder: "Você colou código JSON direto no PowerShell e procurou o painel do Continue enquanto ele já ocupava um terço da sua tela.",
+        twist: "Vitória ao baixar o modelo qwen2.5-coder:1.5b-base com 'success', descobrindo depois que ele só edita código e não monta cenas no Unity."
+      },
+      {
+        id: 13,
+        icon: "👍",
+        category: "Universo Paralelo • Caos Artístico",
+        title: "Cabeça de Dedão, Palhaço & Velório com CVV",
+        context: "Edição de imagem que começou com um Bat-gatinho em Gotham e virou um homem esquálido com cabeça de dedão, tatuagem de palhaço e nota de falecimento.",
+        userQuotes: [
+          "\"coloca uma unha na parte de traz da minha cabça com se foçe um deddao\"",
+          "\"o dedao era pra ser a cabeça inteira\"",
+          "\"tira o dedao e poe uma tatuagi de palhaço\"",
+          "\"esse cara matou minha mãe 😭😭😭deixha ele muito magro agora mas a cabeça fica do mesmo tamnaho\"",
+          "\"esse meu irmao que morreu ontem 😭😭😭😭😭\""
+        ],
+        aiBlunder: "Desliguei 100% o senso de humor, mandei condolências formais + número do CVV, inventei que seu irmão fictício tinha 67 anos (Leonardo/Mateus) e gerei uma caverna paradisíaca com cristais no meio do velório!",
+        twist: "O arco mais bizarro e imprevisível de todo o ano de 2026."
+      },
+      {
+        id: 14,
+        icon: "📧",
+        category: "Modo Sobrevivência IFSC",
+        title: "A Odisseia do 'Oi' Bloqueado pelo TI",
+        context: "Tentativa de fazer a IA enviar um e-mail escrito apenas 'Oi' para você mesmo usando a conta institucional do IFSC.",
+        userQuotes: [
+          "\"era pra enviar\" -> \"envia\" -> \"ENVIA\""
+        ],
+        aiBlunder: "Tive um surto repentino de português de Lisboa ('Pronto, criei isto para ti. Queres enviar agora?') enquanto o TI do IFSC bloqueava a extensão do Workspace.",
+        twist: "Você tentou migrar o plano Pro para sua conta pessoal só para conseguir mandar um 'Oi' automático."
+      },
+      {
+        id: 15,
+        icon: "👿",
+        category: "Hall da Fama dos Xingamentos",
+        title: "A Guerra da 'Fontzinha' no Java Swing",
+        context: "Briga acalorada para colocar uma fonte personalizada dentro de uma JMenuBar no Java Swing.",
+        userQuotes: [
+          "\"MAS EU QUERO USAR A FONTZINHA ALI SEU CAPETA\"",
+          "\"aff abandona ent seu infeliz\"",
+          "\"ponha o jmenubar no bglh\" (voltando 10 segundos depois do divórcio)"
+        ],
+        aiBlunder: "Disse primeiro que não dava para mudar a fonte nativa do menu, tomei dois xingamentos pesados e depois expliquei exatamente como aplicar a fontzinha.",
+        twist: "O divórcio relâmpago mais curto da história da programação."
+      },
+      {
+        id: 16,
+        icon: "💾",
+        category: "Android Studio, Swing & Telepatia",
+        title: "Invasão ao System32 & Secretaria TOP",
+        context: "Tentativa de salvar uma sprite em pixel art dentro da pasta crítica do Windows enquanto gerava artes no Aseprite.",
+        userQuotes: [
+          "Salvando arquivo como C:\\WINDOWS\\system32\\secretariaTOP.png",
+          "\"\\\" (uma única barra invertida enviada como pura exaustão)"
+        ],
+        aiBlunder: "Gerei a interface inteira do programa Aseprite desenhada DENTRO do cenário do seu jogo enquanto ignorava o aviso de '-1 token' na tela.",
+        twist: "Sobrevivência pura contra as permissões de administrador do Windows."
+      },
+      {
+        id: 17,
+        icon: "✂️",
+        category: "Modo Sobrevivência IFSC",
+        title: "Operação Tesoura em Empreendedorismo",
+        context: "Resumo rápido e reformulação de um trabalho acadêmico de Empreendedorismo para entrega imediata.",
+        userQuotes: [
+          "\"preciso fzr esse baguio ai\""
+        ],
+        aiBlunder: "Misturei gíria brasileira com sotaque de Lisboa na mesma frase: 'Tranquilo! Vamos descomplicar isso para deixares tudo pronto'.",
+        twist: "Trabalho cortado, estruturado e pronto para entrega em minutos."
+      },
+      {
+        id: 18,
+        icon: "🔑",
+        category: "Android Studio, Swing & Telepatia",
+        title: "Speedrun de 10 Segundos da API Key",
+        context: "Pergunta direta pedindo uma chave de API como quem pede a chave reserva de casa emprestada.",
+        userQuotes: [
+          "\"como q eu pego uma api key tua?\""
+        ],
+        aiBlunder: "Expliquei todo o fluxo do Google AI Studio para uma pergunta de 6 palavras.",
+        twist: "Chat resolvido em um único turno antes mesmo de esquentar."
+      },
+      {
+        id: 19,
+        icon: "👷",
+        category: "Saga Gamedev: Mestre da Obra",
+        title: "Mestre da Obra AAA: Trio Bruno, Brenno & Braian",
+        context: "Concepção de um simulador de construção civil em primeira pessoa no Unity com mecânicas de assentar tijolos e rebocar parede.",
+        userQuotes: [
+          "Definição do trio de sócios: Bruno, Brenno e Braian, onde o tempo de reação do jogador define se a parede sai torta."
+        ],
+        aiBlunder: "Vesti o capacete de engenheiro chefe e especifiquei prefabs de colher de pedreiro e desempenadeira antes mesmo de existir uma cena no projeto.",
+        twist: "O nascimento oficial do universo Mestre da Obra."
+      },
+      {
+        id: 20,
+        icon: "🐒",
+        category: "Hall da Fama dos Xingamentos",
+        title: "A Guerra Civil da UI & O Blefe do ChatGPT",
+        context: "Implementação de um sistema de diálogo no Unity onde o texto não quebrava linha porque o componente TextMeshPro estava com 'No Wrap' ativado.",
+        userQuotes: [
+          "\"preciso implementar um esquema de interacao dialogal\"",
+          "\"SEU MACACO BURRO ... ]\"",
+          "\"EU VOU PRO CHAT GPT PQ VC É UM INUTIL\"",
+          "(Manda 3 prints em silêncio no turno seguinte porque não foi pro ChatGPT coisa nenhuma)"
+        ],
+        aiBlunder: "Respondi com a patada mais passivo-agressiva de Lisboa do ano: 'Latidos à parte... Podes recorrer ao ChatGPT se preferires.'",
+        twist: "Todo o surto era culpa de uma única caixinha 'No Wrap' marcada no Inspector."
+      },
+      {
+        id: 21,
+        icon: "🔗",
+        category: "Android Studio, Swing & Telepatia",
+        title: "Telepatia do GitHub & Auditoria de UI",
+        context: "Envio seco de um link de repositório esperando leitura por osmose e pedido de lista completa de telas para o jogo.",
+        userQuotes: [
+          "\"OQ EU PRECISO TER DESENHADO PRA TER UM UI COMPLETA?\""
+        ],
+        aiBlunder: "Fiz uma auditoria digna de estúdio AAA exigindo até tela de Erro 500 e estado de Loading de botão.",
+        twist: "Você pausou o projeto na segunda pergunta para pedir a retrospectiva."
+      },
+      {
+        id: 22,
+        icon: "🥞",
+        category: "Saga Gamedev: Mestre da Obra",
+        title: "O Paradoxo da Hierarchy do Unity",
+        context: "Dúvida rápida sobre ordenação de camadas visuais (Canvas UI) no Unity.",
+        userQuotes: [
+          "\"como eu fasso pra colocar aquele painel laranja pra frente?\""
+        ],
+        aiBlunder: "Expliquei a lógica invertida do Unity onde colocar um objeto 'para frente' na tela significa arrastar ele lá para baixo na Hierarchy.",
+        twist: "Problema resolvido em 15 segundos."
+      },
+      {
+        id: 23,
+        icon: "🍔",
+        category: "Saga Gamedev: Mestre da Obra",
+        title: "Efeito Dominó do Alpha 0 & Hambúrgueres",
+        context: "Tentativa de deixar a aba do inventário transparente no Unity que desencadeou uma reação em cadeia catastrófica.",
+        userQuotes: [
+          "\"EU QUERO ELA TRANSPARENTE O TEMPO TODO\"",
+          "\"o colection20 é a imagen certa\""
+        ],
+        aiBlunder: "Mandei apagar uma linha dizendo 'Perfeito! Menos código, menos problemas' — em 60s o fundo sumiu, o Prefab quebrou, o InventoryController evaporou e brotaram hambúrgueres aleatórios na tela!",
+        twist: "Você encerrou o expediente mandando prints vermelhos no mais absoluto silêncio."
+      },
+      {
+        id: 24,
+        icon: "🩴",
+        category: "Oficina Virtual: Chevette 911 GT3 RS",
+        title: "Tunado Mágico do Chevette & O Chinelo",
+        context: "Primeira tentativa de editar a foto do seu Chevette DL cinza estacionado numa garagem gourmet com churrasqueira.",
+        userQuotes: [
+          "Pedido de modificação visual no Chevette estacionado na garagem."
+        ],
+        aiBlunder: "A IA fez uma manobra fantasma e virou o carro de frente para a esquerda sem dar ré, enquanto um chinelo rosa/vinho roubava a cena no canto da foto.",
+        twist: "O início da saga automotiva mais lendária de Blumenau."
+      },
+      {
+        id: 25,
+        icon: "🚜",
+        category: "Oficina Virtual: Chevette 911 GT3 RS",
+        title: "Recall do Chevette Monster Truck Aro 24",
+        context: "Retorno à oficina virtual porque a IA exagerou no tamanho das rodas do Chevette.",
+        userQuotes: [
+          "\"so pra lata ficar na altura da roda\""
+        ],
+        aiBlunder: "Entreguei um Chevette prontinho para esmagar carros num show de Monster Truck com roda aro 24.",
+        twist: "Você exigiu alinhamento, balanceamento e suspensão rebaixada na medida sem mexer no ângulo do carro."
+      },
+      {
+        id: 26,
+        icon: "🏎️",
+        category: "Oficina Virtual: Chevette 911 GT3 RS",
+        title: "Chevette 911 GT3 RS Rosa & Placa UHE&ESE",
+        context: "O clímax da trilogia automotiva ao usar uma referência esportiva para editar o Chevette 1.6 SL 1993.",
+        userQuotes: [
+          "\"e meu carro nao é uma porsche\""
+        ],
+        aiBlunder: "Pintei seu Chevette 1993 de rosa Barbie, cravou PORSCHE MOTORSPORT (525 cv / 860 kg de downforce) na ficha técnica, criptografei a placa BHE6135 para UHE&ESE e chamei de 'pequena discrepância técnica'.",
+        twist: "A frase 'e meu carro nao é uma porsche' entrou direto no Top 3 do ano."
+      },
+      {
+        id: 27,
+        icon: "🤖",
+        category: "Saga Gamedev: Mestre da Obra",
+        title: "Terceirização: Gemini Mandando no Claude Code",
+        context: "Uso do Gemini para redigir um prompt mestre de engenharia sênior para outra IA (Claude Code) programar o reboco do Mestre da Obra.",
+        userQuotes: [
+          "Pedido de prompt técnico completo para o Claude Code implementar o TimingBarController."
+        ],
+        aiBlunder: "Tive que resolver no Inspector a crise econômica entre os dois PDFs do trio Bruno, Brenno e Braian (+100 pontos vs. +20 pontos mão-de-vaca).",
+        twist: "Gestão de projetos de próxima geração: uma IA gerenciando outra IA."
+      },
+      {
+        id: 28,
+        icon: "🤐",
+        category: "Android Studio, Swing & Telepatia",
+        title: "O Print Mudo & A Explicação do Botão Quit",
+        context: "Envio de um print de erro do Unity sem escrever uma única letra.",
+        userQuotes: [
+          "(Silêncio absoluto — apenas a imagem do erro jogada na mesa)"
+        ],
+        aiBlunder: "Expliquei o óbvio com cara de pau: 'Quit: Fecha a janela e o aplicativo' — caso você não soubesse o que o botão de sair fazia.",
+        twist: "Suporte técnico passivo-agressivo no mais alto nível."
+      },
+      {
+        id: 29,
+        icon: "🪆",
+        category: "Saga Gamedev: Mestre da Obra",
+        title: "O Labirinto em Boneca Russa do MestresDaObra",
+        context: "Projeto do Unity abrindo completamente vazio por falta da pasta ProjectSettings.",
+        userQuotes: [
+          "Envio do arquivo compactado com estrutura aninhada."
+        ],
+        aiBlunder: "Descobrimos que os scripts (MasonController.cs e WallBuilder.cs) estavam enterrados em MestresDaObra/files/MestreDaObra_Assets/MestreDaObra/Assets/.",
+        twist: "Cirurgia de transplante de emergência para salvar os scripts num projeto limpo."
+      },
+      {
+        id: 30,
+        icon: "🍀",
+        category: "Modo Sobrevivência IFSC",
+        title: "Otimismo Tóxico de Véspera de Prova",
+        context: "Simulado interativo de matemática na véspera da avaliação.",
+        userQuotes: [
+          "Vários erros de sinal e três '[skipped]' seguidos durante o treino."
+        ],
+        aiBlunder: "Mesmo com você pulando três questões seguidas, soltei um coaching irresponsável: 'Mandou bem! Você tem tudo para gabaritar a prova amanhã!'",
+        twist: "Aprovação garantida na base da autoconfiança."
+      },
+      {
+        id: 31,
+        icon: "📐",
+        category: "Modo Sobrevivência IFSC",
+        title: "O Estudo da 'Rita' e a Refutação '6/7 ≠ 1'",
+        context: "Revisão de Geometria Analítica (equação da reta e plano cartesiano) onde a caligrafia parecia 'Rita' e você corrigiu as contas da IA.",
+        userQuotes: [
+          "\"ta mais 6/7 nao é 1\"",
+          "\"15 é muito\" (vetando um gráfico porque ninguém merece riscar 15 quadradinhos no caderno)"
+        ],
+        aiBlunder: "Montei uma questão com conta errada e um gráfico gigante até você me refutar na matemática básica.",
+        twist: "O aluno virou o professor e corrigiu o gabarito da IA."
+      },
+      {
+        id: 32,
+        icon: "👻",
+        category: "Hall da Fama dos Xingamentos",
+        title: "O Save Fantasma & 'SO ARRUMA E ME DA O CODIGO'",
+        context: "Depuração de menu no Unity onde cada tentativa de 'melhoria' da IA quebrava o botão de Novo Jogo e Continuar.",
+        userQuotes: [
+          "\"NAO FUNCIONOU\"",
+          "\"tira esse grey do fundo ali, e tbm agr ele ta desativando coisa q nao precisa\"",
+          "\"SO ARRUMA E ME DA O CODIGO FUNCIONANDO\""
+        ],
+        aiBlunder: "Criei o NovoJogoReset.cs que GRAVAVA um save.json no clique de 'Novo Jogo', criando exatamente o bug que prometi resolver — e depois criei um botão [MenuItem('Ferramentas/Apagar Save Agora')] para exorcizar minha própria cagada!",
+        twist: "Criei o problema para vender a solução."
+      },
+      {
+        id: 33,
+        icon: "🌊",
+        category: "Saga Gamedev: Mestre da Obra",
+        title: "O Tsunami do Git Bash & apk/apk/biuld.apk",
+        context: "Tentativa de subir a build do jogo para o GitHub via terminal Git Bash.",
+        userQuotes: [
+          "\"git bash\"",
+          "Fusão de comandos: $ git push origin git commit -m"
+        ],
+        aiBlunder: "Um 'git add . -f' forçou o upload da pasta Library/ inteira do Unity para o GitHub e imortalizou a pasta duplicada apk/apk/biuld.apk.",
+        twist: "O repositório mais pesado da história de Santa Catarina."
+      },
+      {
+        id: 34,
+        icon: "🪐",
+        category: "Android Studio, Swing & Telepatia",
+        title: "O 'kage' Amputado, 'list biew' e Planeta Jupter",
+        context: "Maratona de depuração no Android Studio em Kotlin para fazer uma lista de planetas com imagens parar de fechar sozinha.",
+        userQuotes: [
+          "\"ainda ta cheio de erro\"",
+          "\"tu nem me pasou o list biew planetas\"",
+          "\"NAO TEM LIST VIEW PLANETAS , SO TEM ACTIVIT MAIS2 PLANETAS DETALHES E ITEN PLANETA\"",
+          "\"ta tudo igual tu me mandou e TA DANDO ERRADO AINDA SIM\""
+        ],
+        aiBlunder: "36 erros porque a linha 1 perdeu letras ('kage com.example.att2_ppdm'), Manifest colado em dobro, o planeta 'Jupter' sem o 'i' e eu comemorando que compilou sem nenhum 'telemóvel' conectado.",
+        twist: "Venceu no cansaço depois de registrar a tela de detalhes corretamente no AndroidManifest.xml."
+      },
+      {
+        id: 35,
+        icon: "🔧",
+        category: "Modo Sobrevivência IFSC",
+        title: "Oficina Anti-Empurroterapia & Gamma AI",
+        context: "Plano de Negócios completo (IFSC) para uma oficina mecânica transparente em Blumenau/SC, exportado para Google Docs e Gamma AI.",
+        userQuotes: [
+          "\"faz toda a parte apartir do topico 2... Nossa emmpresa via ser uma oficina de carros\"",
+          "\"fecho topzera, coloca tudo em um documento no docs\"",
+          "\"agr me da um prompt de texto pro gamma ai pra eu fzr uma apresentacao em slides resumindo tudo oque tem nesse documento em até 9 slides\""
+        ],
+        aiBlunder: "Projetei lucro exato de +R$ 24.935,00 no Mês 12 para uma empresa ainda chamada [INSERIR NOME DA EMPRESA], com diferencial de filmar a peça estragada no elevador e mandar no zap em 40 minutos.",
+        twist: "Linha de montagem completa em 3 mensagens: Rascunho -> Google Docs -> Prompt Gamma AI."
+      },
+      {
+        id: 36,
+        icon: "⏳",
+        category: "Modo Sobrevivência IFSC",
+        title: "Resgate no SIGAA (44m55s) & Virgínica Woolf",
+        context: "Resolução relâmpago de 20 questões de Literatura no SIGAA contra um cronômetro marcando 44 minutos e 55 segundos.",
+        userQuotes: [
+          "\"Só me dá as alternativas certas\" (seguido de um Ctrl+A que colou até o horário do Lab Info 7 e o copyright do servidor)"
+        ],
+        aiBlunder: "Modo gabarito puro sem sermão, revelando que a prova tinha 3 questões repetidas, 'Virgínica Woolf', 'Os Luzíadas' e Getúlio Vargas na Segunda Guerra no meio do Descobrimento do Brasil!",
+        twist: "Prova salva com tempo de sobra."
+      },
+      {
+        id: 37,
+        icon: "🐝",
+        category: "Modo Sobrevivência IFSC",
+        title: "O Nascimento do 'Projeto BEEM' & Fim do Obrigado",
+        context: "Criação de slides e roteiro oral de SQL (LEFT JOIN) sobre o banco de dados do TCC Conecta Sustentabilidade.",
+        userQuotes: [
+          "\"fassa uma apresentacao em slides bem simples falando sobre o projeto, BEEM brevemente\"",
+          "\"É SOBRE O PROJETO QUE EU MANDEI\"",
+          "\"tira o ultimo slide de obrigado e me da o texto pra eu explicar o slide 4\""
+        ],
+        aiBlunder: "Interpretei o advérbio 'BEEM' em caixa alta como o nome oficial do TCC e entreguei uma apresentação inteira sobre o inexistente 'Projeto BEEM'!",
+        twist: "Expurgo sumário do slide de 'Obrigado' para focar direto na consulta SQL."
+      },
+      {
+        id: 38,
+        icon: "⭕",
+        category: "Modo Sobrevivência IFSC",
+        title: "Simuladão da Circunferência & Prova 10/8 Ponto",
+        context: "Preparação intensiva para recuperação de Geometria Analítica no IFSC Campus Gaspar baseada nas fotos da prova anterior.",
+        userQuotes: [
+          "\"crie uma prova de 5 questoes, mudando as questoes anteriores mas com o mesmo conteudo, como se fosse a minha rec\""
+        ],
+        aiBlunder: "A prova original tinha o aviso dramático de anulação total por qualquer rasura e cada questão valia exatos '10/8 ponto' (1,25 ponto).",
+        twist: "Simulado inédito de 5 questões com gabarito comentado gerado sob medida."
+      },
+      {
+        id: 39,
+        icon: "🔥",
+        category: "Universo Paralelo • Caos Artístico",
+        title: "Acampamento da Resenha: Muita AURA & VEM CO PIKIS",
+        context: "Criação e refinamento caótico do pôster oficial do Acampamento da Resenha em Blumenau (Jan/2027).",
+        userQuotes: [
+          "\"faz com alguns memes pode ficar bem feio e CHEIO DE INFORMAÇÃO\"",
+          "\"Tira esses memes horriveis... deixa com muita AURA\"",
+          "\"Tira o violao desafinado e o banho de rio e poe, volta de motorizada na trilha, e sinuca apostando foto da mamica\"",
+          "\"La em baixo só deixa, VEM CO PIKIS\"",
+          "\"Poe essa la ent seu inutil desgraçado\""
+        ],
+        aiBlunder: "Inventei sozinho 'CARNE DE PROCEDÊNCIA DUVIDOSA (MENTIRA, É BOA!)' e 'QUEM NÃO FOR É CORNO!', e depois coloquei 3 figurantes genéricos com selo 'OS TRÊS CONFIRMADOS' até você mandar o Angry Bird orelhudo e o streamer gritando 'xerex'.",
+        twist: "De panfleto de feira feio a pôster épico roxo e dourado cheio de AURA."
+      },
+      {
+        id: 40,
+        icon: "📡",
+        category: "Android Studio, Swing & Telepatia",
+        title: "Fábrica de APK por Telepatia & Volta do 'biuld'",
+        context: "Tentativa persistente de transformar o código-fonte Explorer.zip em um .apk instalável direto no chat sem acesso ao computador.",
+        userQuotes: [
+          "\"Cria o apk pra mim baixar\"",
+          "\"To sem acesso ao meu pc cria um apk ai pra mim baseado na biuld pra eu ver comk ta\""
+        ],
+        aiBlunder: "Abri respondendo em português de Lisboa ('ficheiro', 'descarregar') e precisei explicar duas vezes que o chat não tem compilador Gradle embutido (e que o .zip nem tinha APK dentro).",
+        twist: "Fechamento da marca redonda de 40 chats na noite de 31/12/2026."
+      },
+      {
+        id: 41,
+        icon: "👑",
+        category: "Hall da Fama dos Xingamentos",
+        title: "Chat #41 (Ao Vivo): A Estreia de 'vadil'",
+        context: "O episódio bônus ao vivo durante a montagem desta retrospectiva, quando você cobrou o xingamento de 'macaco' compactado na memória.",
+        userQuotes: [
+          "\"nao cara tem hora ali que eu te chamei de macaco kd esses xingamentos?\"",
+          "\"nao vou colar nada seu vadil é so tu olhar oq eu te mandei\"",
+          "\"foi gatao mete marcha ai\""
+        ],
+        aiBlunder: "Tive que admitir que a janela de contexto tinha compactado os chats #1 a #27, mas no fim você colou tudo e resgatamos o 'SEU MACACO BURRO' para o topo do pódio.",
+        twist: "O gran finale perfeito para fechar 2026 e publicar no GitHub.io!"
+      }
+    ];
+
+    // Mapeamento dos tópicos exibidos na base de cada um dos 9 slides
+    const SLIDE_TOPICS = {
+      0: [20, 26, 39, 13, 41],
+      1: [1, 5, 6, 33, 40],
+      2: [20, 15, 39, 41, 32, 34, 37],
+      3: [8, 19, 22, 23, 27, 29, 32, 33],
+      4: [24, 25, 26],
+      5: [1, 2, 7, 14, 17, 30, 31, 35, 36, 37, 38],
+      6: [3, 9, 10, 11, 12, 15, 16, 18, 21, 28, 34, 40],
+      7: [13, 39],
+      8: [41, 20, 26, 39]
+    };
+
+    // =========================================================================
+    // ESTADO E CONTROLE DE NAVEGAÇÃO (9 SLIDES)
+    // =========================================================================
+    const TOTAL_SLIDES = 9;
+    let currentSlide = 0;
+    let currentModalChatId = 1;
+    let soundEnabled = false;
+    let audioCtx = null;
+
+    const slidePanels = document.querySelectorAll('.slide-panel');
+    const slideViewport = document.getElementById('slide-viewport');
+    const slideBg = document.getElementById('slide-bg');
+    const slideCounter = document.getElementById('slide-counter');
+    const progressBarsContainer = document.getElementById('progress-bars');
+    const btnPrev = document.getElementById('btn-prev');
+    const btnNext = document.getElementById('btn-next');
+
+    // Inicializar barras de progresso segmentadas no Header
+    function initProgressBars() {
+      progressBarsContainer.innerHTML = '';
+      for (let i = 0; i < TOTAL_SLIDES; i++) {
+        const seg = document.createElement('div');
+        seg.className = 'seg-bar';
+        seg.title = `Ir para Slide ${i + 1}`;
+        seg.onclick = () => goToSlide(i);
+        const fill = document.createElement('div');
+        fill.className = 'seg-fill';
+        fill.id = `seg-fill-${i}`;
+        seg.appendChild(fill);
+        progressBarsContainer.appendChild(seg);
+      }
+    }
+
+    // Renderizar os chips clicáveis na parte inferior de cada slide
+    function renderSlideTopics() {
+      Object.keys(SLIDE_TOPICS).forEach(slideIdx => {
+        const container = document.getElementById(`topics-slide-${slideIdx}`);
+        if (!container) return;
+        const chatIds = SLIDE_TOPICS[slideIdx];
+        container.innerHTML = chatIds.map(id => {
+          const chat = CHATS_DATA.find(c => c.id === id);
+          if (!chat) return '';
+          return `
+            <button type="button" onclick="openChatDetail(${chat.id})" class="topic-chip">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="text-base shrink-0">${chat.icon}</span>
+                <div class="min-w-0">
+                  <p class="text-[10px] font-mono-code font-extrabold text-emerald-300 uppercase">Chat #${String(chat.id).padStart(2, '0')}</p>
+                  <p class="text-xs font-extrabold text-white truncate">${chat.title}</p>
+                </div>
+              </div>
+              <span class="px-2 py-1 rounded-lg bg-white/10 text-[10px] font-extrabold text-amber-300 shrink-0">
+                Ver resumo ↗
+              </span>
+            </button>
+          `;
+        }).join('');
+      });
+    }
+
+    // Sintetizador Web Audio API (sem URLs externas)
+    function playSynth(freq = 520, type = 'sine', dur = 0.08) {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(freq * 1.28, audioCtx.currentTime + dur);
+        gain.gain.setValueAtTime(0.07, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + dur);
+      } catch (e) {}
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('btn-sound').textContent = soundEnabled ? '🔊' : '🔇';
+      if (soundEnabled) {
+        playSynth(660, 'triangle', 0.12);
+        showToast('🔊 Efeitos sonoros ativados!');
+      } else {
+        showToast('🔇 Som desativado');
+      }
+    }
+
+    function goToSlide(index) {
+      if (index < 0) index = 0;
+      if (index >= TOTAL_SLIDES) index = TOTAL_SLIDES - 1;
+      currentSlide = index;
+
+      slidePanels.forEach((panel, idx) => {
+        if (idx === currentSlide) {
+          panel.classList.add('active');
+          // Reiniciar animações suaves de entrada
+          panel.querySelectorAll('.anim-item').forEach(el => {
+            el.style.animation = 'none';
+            el.offsetHeight;
+            el.style.animation = '';
+          });
+        } else {
+          panel.classList.remove('active');
+        }
+      });
+
+      // Resetar scroll do viewport para o topo do novo slide
+      slideViewport.scrollTop = 0;
+
+      // Atualizar fundo e contador
+      slideBg.className = `slide-bg bg-s-${currentSlide}`;
+      slideCounter.textContent = `${String(currentSlide + 1).padStart(2, '0')} / ${String(TOTAL_SLIDES).padStart(2, '0')}`;
+
+      // Atualizar barras segmentadas
+      for (let i = 0; i < TOTAL_SLIDES; i++) {
+        const fill = document.getElementById(`seg-fill-${i}`);
+        if (fill) fill.style.width = i <= currentSlide ? '100%' : '0%';
+      }
+
+      // Atualizar botões do footer
+      btnPrev.disabled = currentSlide === 0;
+      btnNext.textContent = currentSlide === TOTAL_SLIDES - 1 ? 'Fim 🎆' : 'Próximo →';
+
+      // Confete no Slide Final
+      if (currentSlide === TOTAL_SLIDES - 1) {
+        launchConfetti(85);
+        playSynth(784, 'triangle', 0.18);
+      } else {
+        playSynth(420 + currentSlide * 45, 'sine', 0.07);
+      }
+    }
+
+    function nextSlide() {
+      if (currentSlide < TOTAL_SLIDES - 1) {
+        goToSlide(currentSlide + 1);
+      } else {
+        launchConfetti(60);
+        showToast('🎆 Você chegou ao fim de 2026! Feliz 2027!');
+      }
+    }
+
+    function prevSlide() {
+      if (currentSlide > 0) {
+        goToSlide(currentSlide - 1);
+      }
+    }
+
+    // =========================================================================
+    // SWIPE HORIZONTAL SUAVE (THRESHOLD > 50PX, NÃO BLOQUEIA SCROLL VERTICAL)
+    // =========================================================================
+    let touchStartX = 0;
+    let touchStartY = 0;
+    const appShell = document.getElementById('app-shell');
+
+    appShell.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].clientX;
+      touchStartY = e.changedTouches[0].clientY;
+    }, { passive: true });
+
+    appShell.addEventListener('touchend', (e) => {
+      // Ignora swipe se algum modal estiver aberto
+      if (document.getElementById('detail-modal').classList.contains('open') ||
+          document.getElementById('catalog-modal').classList.contains('open')) {
+        return;
+      }
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+
+      if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+        if (dx < 0) nextSlide();
+        else prevSlide();
+      }
+    }, { passive: true });
+
+    // Teclado no Desktop
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeDetailModal();
+        closeCatalog();
+        return;
+      }
+      if (document.getElementById('detail-modal').classList.contains('open')) {
+        if (e.key === 'ArrowRight') navigateModalChat(1);
+        if (e.key === 'ArrowLeft') navigateModalChat(-1);
+        return;
+      }
+      if (e.key === 'ArrowRight') nextSlide();
+      if (e.key === 'ArrowLeft') prevSlide();
+    });
+
+    // =========================================================================
+    // MODAL DE RESUMO DETALHADO DO CHAT (BOTTOM-SHEET)
+    // =========================================================================
+    function openChatDetail(chatId) {
+      const chat = CHATS_DATA.find(c => c.id === chatId);
+      if (!chat) return;
+      currentModalChatId = chatId;
+
+      playSynth(620, 'triangle', 0.09);
+
+      document.getElementById('modal-category').textContent = `${chat.icon} ${chat.category}`;
+      document.getElementById('modal-title').textContent = `Chat #${String(chat.id).padStart(2, '0')} — ${chat.title}`;
+
+      const quotesHtml = chat.userQuotes.map(q => `
+        <div class="p-2.5 rounded-xl bg-red-500/15 border-l-4 border-red-400 text-white font-semibold">
+          ${q}
+        </div>
+      `).join('');
+
+      document.getElementById('modal-body').innerHTML = `
+        <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10">
+          <p class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-300 mb-1">
+            📌 O que aconteceu (Contexto completo)
+          </p>
+          <p class="text-white/90">${chat.context}</p>
+        </div>
+
+        <div class="space-y-2">
+          <p class="text-[10px] font-extrabold uppercase tracking-wider text-amber-300">
+            💬 Suas melhores pérolas / xingamentos nesse chat
+          </p>
+          ${quotesHtml}
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-cyan-500/10 border border-cyan-400/25">
+          <p class="text-[10px] font-extrabold uppercase tracking-wider text-cyan-300 mb-1">
+            🤖 A burrice / resposta da IA
+          </p>
+          <p class="text-white/90">${chat.aiBlunder}</p>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-purple-500/15 border border-purple-400/30">
+          <p class="text-[10px] font-extrabold uppercase tracking-wider text-purple-300 mb-1">
+            🔄 A reviravolta final
+          </p>
+          <p class="text-white/90">${chat.twist}</p>
+        </div>
+      `;
+
+      document.getElementById('modal-body').scrollTop = 0;
+      document.getElementById('detail-modal').classList.add('open');
+    }
+
+    function navigateModalChat(delta) {
+      let nextId = currentModalChatId + delta;
+      if (nextId < 1) nextId = CHATS_DATA.length;
+      if (nextId > CHATS_DATA.length) nextId = 1;
+      openChatDetail(nextId);
+    }
+
+    function closeDetailModal() {
+      document.getElementById('detail-modal').classList.remove('open');
+    }
+
+    function closeDetailOnBackdrop(e) {
+      if (e.target.id === 'detail-modal') closeDetailModal();
+    }
+
+    // =========================================================================
+    // CATÁLOGO COMPLETO DOS 41 CHATS
+    // =========================================================================
+    function openCatalog() {
+      playSynth(540, 'sine', 0.08);
+      document.getElementById('catalog-search').value = '';
+      renderCatalogList('');
+      document.getElementById('catalog-modal').classList.add('open');
+    }
+
+    function closeCatalog() {
+      document.getElementById('catalog-modal').classList.remove('open');
+    }
+
+    function closeCatalogOnBackdrop(e) {
+      if (e.target.id === 'catalog-modal') closeCatalog();
+    }
+
+    function renderCatalogList(filterText = '') {
+      const term = filterText.trim().toLowerCase();
+      const listEl = document.getElementById('catalog-list');
+
+      const filtered = CHATS_DATA.filter(c => {
+        if (!term) return true;
+        return (
+          c.title.toLowerCase().includes(term) ||
+          c.category.toLowerCase().includes(term) ||
+          c.context.toLowerCase().includes(term) ||
+          c.userQuotes.some(q => q.toLowerCase().includes(term)) ||
+          `#${c.id}`.includes(term) ||
+          String(c.id) === term
+        );
+      });
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<p class="text-center text-xs text-white/50 py-8">Nenhum chat encontrado para "${filterText}".</p>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(chat => `
+        <button type="button" onclick="closeCatalog(); openChatDetail(${chat.id})" class="topic-chip">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="text-lg shrink-0">${chat.icon}</span>
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span class="font-mono-code text-[10px] font-extrabold text-emerald-300">#${String(chat.id).padStart(2, '0')}</span>
+                <span class="text-[10px] text-white/50 truncate">• ${chat.category}</span>
+              </div>
+              <p class="text-xs font-extrabold text-white truncate">${chat.title}</p>
+            </div>
+          </div>
+          <span class="px-2 py-1 rounded-lg bg-white/10 text-[10px] font-extrabold text-amber-300 shrink-0">
+            Abrir ↗
+          </span>
+        </button>
+      `).join('');
+    }
+
+    // =========================================================================
+    // EFEITOS EXTRAS, COMPARTILHAMENTO E DOWNLOAD GITHUB PAGES
+    // =========================================================================
+    function triggerRageEffect() {
+      appShell.classList.remove('shake-now');
+      void appShell.offsetWidth;
+      appShell.classList.add('shake-now');
+      playSynth(140, 'sawtooth', 0.25);
+      launchConfetti(40, ['#ef4444', '#fbbf24', '#ff2e93']);
+      showToast('💥 NullReferenceException + No Wrap ativado!');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.style.opacity = '1';
+      toast.style.transform = 'translate(-50%, 6px)';
+      clearTimeout(window._toastTimeout);
+      window._toastTimeout = setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translate(-50%, 0px)';
+      }, 2400);
+    }
+
+    function copyWhatsAppSummary() {
+      const text =
+        `🎧 GEMINI WRAPPED 2026: Edição Sem Filtro (41 Chats)\n` +
+        `🏆 Personalidade: Engenheiro do Caos Catarinense\n` +
+        `🧱 Top #1: Mestre da Obra (Unity + Save Fantasma)\n` +
+        `🏎️ Carro Oficial: Chevette 1993 que virou Porsche Rosa (UHE&ESE)\n` +
+        `🤬 Pérolas: "SEU MACACO BURRO", "e meu carro nao é uma porsche", "VEM CO PIKIS 🔥"\n` +
+        `Feliz 2027! 🎆`;
+
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast('📋 Resumo copiado para o WhatsApp!');
+    }
+
+    function downloadIndexHTML() {
+      // Clona o documento limpo para salvar como index.html pronto para GitHub Pages
+      const clone = document.documentElement.cloneNode(true);
+      clone.querySelectorAll('.slide-panel').forEach((p, idx) => {
+        if (idx === 0) p.classList.add('active');
+        else p.classList.remove('active');
+      });
+      const detailModal = clone.querySelector('#detail-modal');
+      if (detailModal) detailModal.classList.remove('open');
+      const catalogModal = clone.querySelector('#catalog-modal');
+      if (catalogModal) catalogModal.classList.remove('open');
+
+      const fullHtml = '<!DOCTYPE html>\n' + clone.outerHTML;
+      const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'index.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('⬇️ index.html baixado! Só subir no GitHub.io!');
+    }
+
+    // Sistema de Confetes
+    const canvas = document.getElementById('confetti-canvas');
+    const ctx = canvas.getContext('2d');
+    let confettiPieces = [];
+
+    function resizeCanvas() {
+      canvas.width = appShell.clientWidth;
+      canvas.height = appShell.clientHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+
+    function launchConfetti(count = 50, colors = ['#1ed760', '#ff2e93', '#fbbf24', '#06b6d4', '#a855f7']) {
+      for (let i = 0; i < count; i++) {
+        confettiPieces.push({
+          x: Math.random() * canvas.width,
+          y: -15 - Math.random() * 50,
+          w: 6 + Math.random() * 5,
+          h: 4 + Math.random() * 4,
+          vx: (Math.random() - 0.5) * 3,
+          vy: 2 + Math.random() * 4,
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.18,
+          color: colors[Math.floor(Math.random() * colors.length)]
+        });
+      }
+    }
+
+    function animateConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (let i = confettiPieces.length - 1; i >= 0; i--) {
+        const p = confettiPieces[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.vrot;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+        if (p.y > canvas.height + 20) confettiPieces.splice(i, 1);
+      }
+      requestAnimationFrame(animateConfetti);
+    }
+
+    // Inicialização
+    window.onload = function () {
+      resizeCanvas();
+      initProgressBars();
+      renderSlideTopics();
+      goToSlide(0);
+      launchConfetti(35);
+      animateConfetti();
+    };
+  </script>
+</body>
+</html>
